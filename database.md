@@ -20,6 +20,7 @@
 	  `token` tinyint(8) NOT NULL DEFAULT '0' COMMENT '用户类型 假设8bit分别为a1a2a3a4a5a6a7a8: a8=1用户,a7=1桩主,a6=1电桩安装师傅,a5=1系统管理员',
 	  `wechat_id` varchar(127) DEFAULT NULL COMMENT '微信id',
 	  `nick_name` varchar(127) DEFAULT NULL COMMENT '用户昵称',
+	  `head_img_url` varchar(512) DEFAULT NULL COMMENT '微信头像url',
 	  `mobile` varchar(127) DEFAULT NULL COMMENT '手机号',
 	  `mac_id` varchar(127) DEFAULT NULL COMMENT '用户首次注册时的设备mac地址',
 	  `create_time` datetime NOT NULL COMMENT '更新时间',
