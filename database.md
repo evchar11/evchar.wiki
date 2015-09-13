@@ -120,3 +120,69 @@
 
 
 ###设备相关
+
+#设备表
+
+CREATE TABLE evchar.evchar_device (
+  id bigint(20) NOT NULL AUTO_INCREMENT COMMENT '仅用做自增主键',
+  owner bigint(20) DEFAULT NULL COMMENT '设备用户',
+  sn varchar(255) NOT NULL COMMENT '设备识别码，用于协议、硬件和展示，需要索引',
+  model bigint(20) NOT NULL COMMENT '型号，见型号表',
+  peripheral varchar(255) DEFAULT NULL COMMENT '其他硬件配置，考虑同型号可能有带有不同外设的版本',
+  city bigint(20) DEFAULT NULL COMMENT '城市，另需要一张城市数据表，需要索引',
+  longitude varchar(255) DEFAULT NULL COMMENT '经度,用于地图展示',
+  latitude varchar(255) DEFAULT NULL COMMENT '纬度,用于地图展示',
+  address varchar(255) DEFAULT NULL COMMENT '地址描述',
+  ip varchar(255) DEFAULT NULL COMMENT '设备IP',
+  server_ip varchar(255) DEFAULT NULL COMMENT '服务器IP',
+  server_port varchar(255) DEFAULT NULL COMMENT '服务器端口',
+  pic varchar(255) NOT NULL COMMENT '相对路径，如果多张图片，直接存文件夹路径，程序中应有一默认路径',
+  battery int(11) NOT NULL COMMENT '电量，百分比',
+  status varchar(255) NOT NULL COMMENT '工作状态',
+  PRIMARY KEY (id)
+)
+ENGINE = INNODB
+AUTO_INCREMENT = 1
+CHARACTER SET utf8
+COLLATE utf8_general_ci
+COMMENT = '设备表';
+
+#车型表
+
+CREATE TABLE evchar.evchar_car_model (
+  id bigint(20) NOT NULL COMMENT '仅用于自增主键',
+  name varchar(50) NOT NULL COMMENT '名称',
+  brand varchar(255) NOT NULL COMMENT '品牌',
+  model varchar(255) NOT NULL COMMENT '型号',
+  PRIMARY KEY (id)
+)
+ENGINE = INNODB
+CHARACTER SET utf8
+COLLATE utf8_general_ci
+COMMENT = '车型表';
+
+#车型和设备匹配表
+
+CREATE TABLE evchar.evchar_car_device_match (
+  id bigint(20) NOT NULL AUTO_INCREMENT COMMENT '自增主键',
+  car_model bigint(20) NOT NULL,
+  device_model bigint(20) NOT NULL,
+  PRIMARY KEY (id)
+)
+ENGINE = INNODB
+AUTO_INCREMENT = 1
+CHARACTER SET utf8
+COLLATE utf8_general_ci
+COMMENT = '车型和设备型号匹配表';
+
+#设备型号表
+
+CREATE TABLE evchar.evchar_device_model (
+  id bigint(20) DEFAULT NULL COMMENT '仅用做自增主键',
+  name varchar(255) NOT NULL COMMENT '名称，用于展示',
+  code varchar(255) NOT NULL COMMENT '编码，用于协议和硬件'
+)
+ENGINE = INNODB
+CHARACTER SET utf8
+COLLATE utf8_general_ci
+COMMENT = '设备型号表';COMMENT = '设备型号表';
